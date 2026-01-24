@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "url": "http://localhost:11434/api/generate",
+  "model": "phi3:mini",
+  "timeout_s": 240,
+  "retries": 2,
+  "attempt_used": 0,
+  "duration_s": 13.938679933547974,
+  "prompt_file": "ollama_logs\\20251222_161841_phase_000_prompt.json",
+  "response_file": "ollama_logs\\20251222_161841_phase_000_response.json"
+}

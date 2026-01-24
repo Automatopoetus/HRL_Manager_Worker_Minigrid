@@ -1,0 +1,16 @@
+{
+  "episodes": 200,
+  "success_rate": 0.0,
+  "avg_steps": 14.0,
+  "avg_idle_steps": 5.19,
+  "avg_spin_steps": 3.925,
+  "event_totals": {
+    "pickup_count": 0,
+    "drop_count": 0,
+    "toggle_on_door": 0,
+    "door_unlocked": 0,
+    "door_opened": 0,
+    "goal_reached": 0
+  },
+  "avg_positive_shaping_used": 0.0
+}

@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import random
+
 from minigrid.core.grid import Grid
 from minigrid.core.mission import MissionSpace
-from minigrid.core.world_object import Goal
+from minigrid.core.world_object import Goal, Box, Key, Ball
 from minigrid.minigrid_env import MiniGridEnv
 
 
@@ -59,6 +61,7 @@ class FourRoomsEnv(MiniGridEnv):
     def __init__(self, agent_pos=None, goal_pos=None, max_steps=100, **kwargs):
         self._agent_default_pos = agent_pos
         self._goal_default_pos = goal_pos
+        self.colors = ["yellow","blue","green","red","purple"]
 
         self.size = 19
         mission_space = MissionSpace(mission_func=self._gen_mission)
@@ -73,7 +76,8 @@ class FourRoomsEnv(MiniGridEnv):
 
     @staticmethod
     def _gen_mission():
-        return "reach the goal"
+        #return "reach the goal"
+        return "find the object"
 
     def _gen_grid(self, width, height):
         # Create the grid
@@ -119,8 +123,12 @@ class FourRoomsEnv(MiniGridEnv):
             self.place_agent()
 
         if self._goal_default_pos is not None:
-            goal = Goal()
-            self.put_obj(goal, *self._goal_default_pos)
+            #goal = Goal()
+            color = random.choice(self.colors)
+            #goal = Box(color)
+            #self.put_obj(goal, *self._goal_default_pos)
             goal.init_pos, goal.cur_pos = self._goal_default_pos
         else:
-            self.place_obj(Goal())
+            color = random.choice(self.colors)
+            #self.place_obj(Box(color))
+            #self.place_obj(Goal())

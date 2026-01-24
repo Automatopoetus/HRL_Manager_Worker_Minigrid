@@ -1,0 +1,15 @@
+{
+"learning_rate": 5e-5,
+"lr_schedule": "constant",
+"lr_floor": 1e-5,
+"gamma": 0.95,
+"gae_lambda": 0.92,
+"ent_coef": 0.000002,
+"vf_coef": 0.16,
+"clip_range": 0.21159804659144854,
+"n_steps": 256,
+"batch_size": 128,
+"n_epochs": 20,
+"max_grad_norm": 0.95,
+"features_dim": 128
+}

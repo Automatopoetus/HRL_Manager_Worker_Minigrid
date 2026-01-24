@@ -3,7 +3,7 @@ from __future__ import annotations
 from minigrid.core.constants import COLOR_NAMES
 from minigrid.core.grid import Grid
 from minigrid.core.mission import MissionSpace
-from minigrid.core.world_object import Ball, Key
+from minigrid.core.world_object import Ball, Key, Box
 from minigrid.minigrid_env import MiniGridEnv
 
 
@@ -72,7 +72,7 @@ class FetchEnv(MiniGridEnv):
 
     def __init__(self, size=8, numObjs=3, max_steps: int | None = None, **kwargs):
         self.numObjs = numObjs
-        self.obj_types = ["key", "ball"]
+        self.obj_types = ["key", "ball", "box"]
 
         MISSION_SYNTAX = [
             "get a",
@@ -124,9 +124,11 @@ class FetchEnv(MiniGridEnv):
                 obj = Key(objColor)
             elif objType == "ball":
                 obj = Ball(objColor)
+            elif objType == "box":
+                obj = Ball(objColor)
             else:
                 raise ValueError(
-                    "{} object type given. Object type can only be of values key and ball.".format(
+                    "{} object type given. Object type can only be of values key, ball and box.".format(
                         objType
                     )
                 )

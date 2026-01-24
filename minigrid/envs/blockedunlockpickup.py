@@ -4,6 +4,7 @@ from minigrid.core.constants import COLOR_NAMES
 from minigrid.core.mission import MissionSpace
 from minigrid.core.roomgrid import RoomGrid
 from minigrid.core.world_object import Ball
+import numpy as np
 
 
 class BlockedUnlockPickupEnv(RoomGrid):
@@ -92,14 +93,23 @@ class BlockedUnlockPickupEnv(RoomGrid):
         # Add a box to the room on the right
         obj, _ = self.add_object(1, 0, kind="box")
         # Make sure the two rooms are directly connected by a locked door
-        door, pos = self.add_door(0, 0, 0, locked=True)
+        door, pos = self.add_door(0, 0, 0, locked=True) #original
+        #door, pos = self.add_door(0, 0, 0, locked=False)
+        #door.is_open = True
         # Block the door with a ball
         color = self._rand_color()
-        self.grid.set(pos[0] - 1, pos[1], Ball(color))
-        # Add a key to unlock the door
-        self.add_object(0, 0, "key", door.color)
+        
+        self.grid.set(pos[0] - 1, pos[1], Ball(color)) #original
+        #self.add_object(0, 0, "ball", color)
 
-        self.place_agent(0, 0)
+
+        # Add a key to unlock the door
+        #self.add_object(1, 0, "ball", color)
+        self.add_object(0, 0, "key", door.color)  #original
+
+        self.place_agent(0, 0)  #original
+        #self.place_agent(1, 0)
+        #self.place_agent(self.np_random.choice([0, 1]), 0)
 
         self.obj = obj
         self.mission = f"pick up the {obj.color} {obj.type}"

@@ -1,0 +1,10 @@
+{
+  "model": "phi3:mini",
+  "prompt": "{\"task\": \"You are an RL reward-shaping tuner. Suggest next shaping weights for the next PPO phase.\", \"phase_idx\": 2, \"schema\": {\"key_bonus\": \"float >= 0\", \"unlock_bonus\": \"float >= 0\", \"open_bonus\": \"float >= 0\", \"pickup_bonus\": \"float >= 0\", \"goal_bonus\": \"float >= 0\", \"progress_bonus\": \"float >= 0\", \"idle_penalty\": \"float <= 0\", \"spin_penalty\": \"float <= 0\", \"note\": \"string (short)\"}, \"rules\": [\"Return ONLY valid JSON. No markdown. No extra text.\", \"Do not change weights wildly: keep each new value within [0.5x, 2.0x] of current value unless clearly necessary.\", \"If success_rate is improving, reduce dense shaping (progress_bonus) slightly.\", \"If agent is stuck spinning/idle a lot, make penalties slightly stronger (more negative).\", \"If unlock happens but open doesn't, increase open_bonus modestly relative to unlock_bonus.\"], \"current_weights\": {\"key_bonus\": 0.2, \"unlock_bonus\": 0.3, \"open_bonus\": 0.35, \"pickup_bonus\": 0.2, \"goal_bonus\": 1.0, \"progress_bonus\": 0.02, \"idle_penalty\": -0.005, \"spin_penalty\": -0.005}, \"phase_summaries\": {\"episodes\": 200, \"success_rate\": 1.0, \"avg_steps\": 14.0, \"avg_idle_steps\": 5.19, \"avg_spin_steps\": 3.925, \"event_totals\": {\"got_key_like\": 0, \"opened_door_like\": 0, \"pickup_like\": 0, \"reached_goal\": 200, \"unlock_like\": 0}, \"notes\": [\"got_key_like/pickup_like are heuristic from carrying state.\", \"reached_goal is inferred from terminal reward > 0.\"]}}",
+  "stream": false,
+  "format": "json",
+  "options": {
+    "temperature": 0.0,
+    "top_p": 0.9
+  }
+}

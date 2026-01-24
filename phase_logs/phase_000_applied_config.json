@@ -1,0 +1,30 @@
+{
+  "weights": {
+    "key_bonus": 0.25,
+    "pickup_bonus": -1.0,
+    "unlock_bonus": 0.4,
+    "open_bonus": 0.8,
+    "toggle_bonus": 0.02,
+    "goal_bonus": 1.0,
+    "progress_bonus": -0.05,
+    "idle_penalty": -0.005,
+    "spin_penalty": -0.005,
+    "drop_penalty": 0.0
+  },
+  "gates": {
+    "max_reward_per_event_per_episode": {
+      "key_bonus": 1,
+      "pickup_bonus": 0,
+      "unlock_bonus": 1,
+      "open_bonus": 1,
+      "toggle_bonus": 5,
+      "drop_penalty": 999,
+      "progress_bonus": 0,
+      "idle_penalty": 0,
+      "spin_penalty": 0,
+      "goal_bonus": 1
+    },
+    "max_total_shaping_per_episode": 2.0,
+    "enable_progress": true
+  }
+}
